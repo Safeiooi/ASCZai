@@ -37,6 +37,7 @@ bun install
 ```bash
 cp .env.example .env
 # แก้ NEXTAUTH_SECRET เป็นค่าสุ่ม: openssl rand -hex 32
+# ตั้ง SEED_ADMIN_PASSWORD เป็นรหัสใหม่: openssl rand -base64 24
 ```
 
 ### 3. สร้างฐานข้อมูล + บัญชีเริ่มต้น
@@ -54,11 +55,9 @@ bun run dev            # http://localhost:3000
 
 ### 5. เข้าสู่ระบบ
 
-| บัญชี | อีเมล | รหัสผ่าน |
-|---|---|---|
-| แอดมิน | `admin@asc.local` | `aschub1234` |
+ใช้อีเมลจาก `SEED_ADMIN_EMAIL` (ค่าเริ่มต้น `admin@asc.local`) และรหัสผ่านจาก `SEED_ADMIN_PASSWORD` ที่ตั้งไว้ใน `.env`
 
-> ⚠️ **เปลี่ยนรหัสผ่านทันทีหลังใช้งานจริง** (หน้าผู้ดูแลระบบ → ผู้ใช้)
+> ⚠️ seed จะไม่ทำงานถ้าไม่ได้ตั้ง `SEED_ADMIN_PASSWORD` หรือรหัสสั้นกว่า 12 ตัวอักษร และจะไม่พิมพ์รหัสผ่านออก log
 
 ### 6. นำเข้าคลังความรู้
 

@@ -105,10 +105,6 @@ export function LoginView() {
           )}
         </Button>
       </form>
-
-      <div className="mt-4 rounded-md bg-muted px-3 py-2 text-center text-xs text-muted-foreground">
-        ทดลองเข้าใช้: <span className="font-mono">admin@asc.local / aschub1234</span>
-      </div>
     </Card>
   )
 }
